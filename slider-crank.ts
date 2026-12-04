@@ -1,0 +1,4 @@
+// Pure Float64 slider-crank kernel. Browser copy embedded verbatim in index.html and workers.
+export type SliderParameters = readonly [number,number,number,number,number,number,number,number,number];
+// [pivot x,y, radius, rod length, axis angle, signed normal offset, marker u,v, assembly ±1]
+export function sliderFK(p: SliderParameters,t: number){const [x,y,r,l,phi,h,u,v,branch]=p;if(p.length!==9||!p.every(Number.isFinite)||!Number.isFinite(t)||r<=0||l<=0||Math.abs(branch)!==1)return null;const e=[Math.cos(phi),Math.sin(phi)],n=[-e[1],e[0]],O=[x,y],D=[x+h*n[0],y+h*n[1]],A=[x+r*Math.cos(t),y+r*Math.sin(t)],q=(A[0]-D[0])*e[0]+(A[1]-D[1])*e[1],z=(A[0]-D[0])*n[0]+(A[1]-D[1])*n[1],disc=l*l-z*z;if(disc< -1e-8)return null;const s=q+branch*Math.sqrt(Math.max(0,disc)),B=[D[0]+s*e[0],D[1]+s*e[1]],P=[A[0]+u*(B[0]-A[0])-v*(B[1]-A[1]),A[1]+u*(B[1]-A[1])+v*(B[0]-A[0])];return {O,D,A,B,P,s}}
